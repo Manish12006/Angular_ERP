@@ -6,796 +6,835 @@
 
         
 
-        @if(role=="Administrator")
-        {
-            <li class="menu">
+       @if(role=="Administrator")
+{
+    <li>
+        <a routerLink="/dashboard">
+            <i class="bi bi-speedometer2"></i>
+            Dashboard
+        </a>
+    </li>
 
-            <input type="checkbox" id="hr">
+    <!-- User & Security -->
+    <li class="menu">
+        <input type="checkbox" id="user">
+        <label for="user">
+            <span>
+                <i class="bi bi-people-fill"></i>
+                User Management
+            </span>
+            <i class="bi bi-chevron-down"></i>
+        </label>
 
-            <label for="hr">
+        <ul class="submenu">
+            <li><a routerLink="/users">Users</a></li>
+            <li><a routerLink="/roles">Roles</a></li>
+            <li><a routerLink="/permissions">Permissions</a></li>
+        </ul>
+    </li>
 
-                <span>
-                    <i class="bi bi-people"></i>
-                    Human Resource
-                </span>
+    <!-- Organization -->
+    <li class="menu">
+        <input type="checkbox" id="org">
+        <label for="org">
+            <span>
+                <i class="bi bi-building"></i>
+                Organization
+            </span>
+            <i class="bi bi-chevron-down"></i>
+        </label>
 
-                <i class="bi bi-chevron-down"></i>
+        <ul class="submenu">
+            <li><a routerLink="/companies">Companies</a></li>
+            <li><a routerLink="/branches">Branches</a></li>
+            <li><a routerLink="/departments">Departments</a></li>
+            <li><a routerLink="/designations">Designations</a></li>
+        </ul>
+    </li>
 
-            </label>
+    <!-- Financial Masters -->
+    <li class="menu">
+        <input type="checkbox" id="financial">
+        <label for="financial">
+            <span>
+                <i class="bi bi-bank"></i>
+                Financial Masters
+            </span>
+            <i class="bi bi-chevron-down"></i>
+        </label>
 
-            <ul class="submenu">
+        <ul class="submenu">
+            <li><a routerLink="/cost-centers">Cost Centers</a></li>
+            <li><a routerLink="/profit-centers">Profit Centers</a></li>
+            <li><a routerLink="/account-masters">Account Masters</a></li>
+            <li><a routerLink="/budget-categories">Budget Categories</a></li>
+        </ul>
+    </li>
 
-                <li><a href="#">Employees</a></li>
-                <li><a href="#">Departments</a></li>
-                <li><a href="#">Designations</a></li>
-                <li><a href="#">Attendance</a></li>
-                <li><a href="#">Leave Management</a></li>
+    <!-- Business Masters -->
+    <li class="menu">
+        <input type="checkbox" id="business">
+        <label for="business">
+            <span>
+                <i class="bi bi-database"></i>
+                Business Masters
+            </span>
+            <i class="bi bi-chevron-down"></i>
+        </label>
 
-            </ul>
+        <ul class="submenu">
+            <li><a routerLink="/vendors">Vendors</a></li>
+            <li><a routerLink="/customers">Customers</a></li>
+        </ul>
+    </li>
 
-        </li>
+    <!-- Location Masters -->
+    <li class="menu">
+        <input type="checkbox" id="location">
+        <label for="location">
+            <span>
+                <i class="bi bi-geo-alt"></i>
+                Location Masters
+            </span>
+            <i class="bi bi-chevron-down"></i>
+        </label>
 
-        <li class="menu">
+        <ul class="submenu">
+            <li><a routerLink="/countries">Countries</a></li>
+            <li><a routerLink="/states">States</a></li>
+            <li><a routerLink="/cities">Cities</a></li>
+        </ul>
+    </li>
 
-            <input type="checkbox" id="finance">
+    <li>
+        <a routerLink="/audit-logs">
+            <i class="bi bi-clock-history"></i>
+            Audit Logs
+        </a>
+    </li>
 
-            <label for="finance">
+    <li>
+        <a routerLink="/settings">
+            <i class="bi bi-gear"></i>
+            Settings
+        </a>
+    </li>
+}
 
-                <span>
-                    <i class="bi bi-cash-stack"></i>
-                    Finance
-                </span>
+       @if(role=="Finance Manager")
+{
+    <li>
+        <a routerLink="/dashboard">
+            <i class="bi bi-speedometer2"></i>
+            Dashboard
+        </a>
+    </li>
 
-                <i class="bi bi-chevron-down"></i>
+    <!-- Budget Management -->
+    <li class="menu">
+        <input type="checkbox" id="budget">
+        <label for="budget">
+            <span>
+                <i class="bi bi-wallet2"></i>
+                Budget Management
+            </span>
+            <i class="bi bi-chevron-down"></i>
+        </label>
 
-            </label>
+        <ul class="submenu">
+            <li><a routerLink="/budgets">Budgets</a></li>
+            <li><a routerLink="/budget-validation">Budget Validation</a></li>
+            <li><a routerLink="/budget-utilization">Budget Utilization</a></li>
+        </ul>
+    </li>
 
-            <ul class="submenu">
+    <!-- CAPEX -->
+    <li class="menu">
+        <input type="checkbox" id="capex">
+        <label for="capex">
+            <span>
+                <i class="bi bi-pc-display"></i>
+                CAPEX
+            </span>
+            <i class="bi bi-chevron-down"></i>
+        </label>
 
-                <li><a href="#">Accounts</a></li>
-                <li><a href="#">Payroll</a></li>
-                <li><a href="#">Expenses</a></li>
-                <li><a href="#">Invoices</a></li>
+        <ul class="submenu">
+            <li><a routerLink="/capex/pending">Pending Approvals</a></li>
+            <li><a routerLink="/capex/approved">Approved Requests</a></li>
+            <li><a routerLink="/capex/rejected">Rejected Requests</a></li>
+        </ul>
+    </li>
 
-            </ul>
+    <!-- OPEX -->
+    <li class="menu">
+        <input type="checkbox" id="opex">
+        <label for="opex">
+            <span>
+                <i class="bi bi-cash-stack"></i>
+                OPEX
+            </span>
+            <i class="bi bi-chevron-down"></i>
+        </label>
 
-        </li>
+        <ul class="submenu">
+            <li><a routerLink="/opex/pending">Pending Approvals</a></li>
+            <li><a routerLink="/opex/approved">Approved Expenses</a></li>
+            <li><a routerLink="/opex/rejected">Rejected Expenses</a></li>
+        </ul>
+    </li>
 
-        <li class="menu">
+    <!-- Financial Review -->
+    <li class="menu">
+        <input type="checkbox" id="review">
+        <label for="review">
+            <span>
+                <i class="bi bi-bank"></i>
+                Financial Review
+            </span>
+            <i class="bi bi-chevron-down"></i>
+        </label>
 
-            <input type="checkbox" id="inventory">
+        <ul class="submenu">
+            <li><a routerLink="/accounts-payable">Accounts Payable</a></li>
+            <li><a routerLink="/accounts-receivable">Accounts Receivable</a></li>
+            <li><a routerLink="/payments">Payments</a></li>
+        </ul>
+    </li>
 
-            <label for="inventory">
-
-                <span>
-                    <i class="bi bi-box"></i>
-                    Inventory
-                </span>
-
-                <i class="bi bi-chevron-down"></i>
-
-            </label>
-
-            <ul class="submenu">
-
-                <li><a href="#">Products</a></li>
-                <li><a href="#">Categories</a></li>
-                <li><a href="#">Stock</a></li>
-
-            </ul>
-
-        </li>
-
-        <li>
-
-            <a href="#">
+    <!-- Reports -->
+    <li class="menu">
+        <input type="checkbox" id="reports">
+        <label for="reports">
+            <span>
                 <i class="bi bi-bar-chart"></i>
                 Reports
-            </a>
-
-        </li>
-
-        <li>
-
-            <a href="#">
-                <i class="bi bi-gear"></i>
-                Settings
-            </a>
-
-        </li>
-        }
-
-        @if(role=="Finance Manager")
-        {
-            <li class="menu">
-
-            <input type="checkbox" id="hr">
-
-            <label for="hr">
-
-                <span>
-                    <i class="bi bi-people"></i>
-                    Human Resource
-                </span>
-
-                <i class="bi bi-chevron-down"></i>
-
-            </label>
-
-            <ul class="submenu">
-
-                <li><a href="#">Employees</a></li>
-                <li><a href="#">Departments</a></li>
-                <li><a href="#">Designations</a></li>
-                <li><a href="#">Attendance</a></li>
-                <li><a href="#">Leave Management</a></li>
-
-            </ul>
-
-        </li>
-
-        <li class="menu">
-
-            <input type="checkbox" id="finance">
-
-            <label for="finance">
-
-                <span>
-                    <i class="bi bi-cash-stack"></i>
-                    Finance
-                </span>
-
-                <i class="bi bi-chevron-down"></i>
-
-            </label>
-
-            <ul class="submenu">
-
-                <li><a href="#">Accounts</a></li>
-                <li><a href="#">Payroll</a></li>
-                <li><a href="#">Expenses</a></li>
-                <li><a href="#">Invoices</a></li>
-
-            </ul>
-
-        </li>
-
-        <li class="menu">
-
-            <input type="checkbox" id="inventory">
-
-            <label for="inventory">
-
-                <span>
-                    <i class="bi bi-box"></i>
-                    Inventory
-                </span>
-
-                <i class="bi bi-chevron-down"></i>
-
-            </label>
-
-            <ul class="submenu">
-
-                <li><a href="#">Products</a></li>
-                <li><a href="#">Categories</a></li>
-                <li><a href="#">Stock</a></li>
-
-            </ul>
-
-        </li>
-
-        <li>
-
-            <a href="#">
-                <i class="bi bi-bar-chart"></i>
-                Reports
-            </a>
-
-        </li>
-
-        <li>
-
-            <a href="#">
-                <i class="bi bi-gear"></i>
-                Settings
-            </a>
-
-        </li>
-        }
-
-        @if(role=="Employee")
-        {
-            <li class="menu">
-
-            <input type="checkbox" id="hr">
-
-            <label for="hr">
-
-                <span>
-                    <i class="bi bi-people"></i>
-                    Human Resource
-                </span>
-
-                <i class="bi bi-chevron-down"></i>
-
-            </label>
-
-            <ul class="submenu">
-
-                <li><a href="#">Employees</a></li>
-                <li><a href="#">Departments</a></li>
-                <li><a href="#">Designations</a></li>
-                <li><a href="#">Attendance</a></li>
-                <li><a href="#">Leave Management</a></li>
-
-            </ul>
-
-        </li>
-
-        <li class="menu">
-
-            <input type="checkbox" id="finance">
-
-            <label for="finance">
-
-                <span>
-                    <i class="bi bi-cash-stack"></i>
-                    Finance
-                </span>
-
-                <i class="bi bi-chevron-down"></i>
-
-            </label>
-
-            <ul class="submenu">
-
-                <li><a href="#">Accounts</a></li>
-                <li><a href="#">Payroll</a></li>
-                <li><a href="#">Expenses</a></li>
-                <li><a href="#">Invoices</a></li>
-
-            </ul>
-
-        </li>
-
-        <li class="menu">
-
-            <input type="checkbox" id="inventory">
-
-            <label for="inventory">
-
-                <span>
-                    <i class="bi bi-box"></i>
-                    Inventory
-                </span>
-
-                <i class="bi bi-chevron-down"></i>
-
-            </label>
-
-            <ul class="submenu">
-
-                <li><a href="#">Products</a></li>
-                <li><a href="#">Categories</a></li>
-                <li><a href="#">Stock</a></li>
-
-            </ul>
-
-        </li>
-
-        <li>
-
-            <a href="#">
-                <i class="bi bi-bar-chart"></i>
-                Reports
-            </a>
-
-        </li>
-
-        <li>
-
-            <a href="#">
-                <i class="bi bi-gear"></i>
-                Settings
-            </a>
-
-        </li>
-        }
+            </span>
+            <i class="bi bi-chevron-down"></i>
+        </label>
+
+        <ul class="submenu">
+            <li><a routerLink="/reports/financial-summary">Financial Summary</a></li>
+            <li><a routerLink="/reports/budget">Budget Report</a></li>
+            <li><a routerLink="/reports/payables">Payables Report</a></li>
+            <li><a routerLink="/reports/receivables">Receivables Report</a></li>
+            <li><a routerLink="/reports/cash-flow">Cash Flow</a></li>
+        </ul>
+    </li>
+}
+
+        
         @if(role=="Procurement Manager")
-        {
-            <li class="menu">
+{
+    <li>
+        <a routerLink="/dashboard">
+            <i class="bi bi-speedometer2"></i>
+            Dashboard
+        </a>
+    </li>
 
-            <input type="checkbox" id="hr">
+    <!-- Purchase Requisition -->
+    <li class="menu">
+        <input type="checkbox" id="pr">
+        <label for="pr">
+            <span>
+                <i class="bi bi-file-earmark-text"></i>
+                Purchase Requisition
+            </span>
+            <i class="bi bi-chevron-down"></i>
+        </label>
 
-            <label for="hr">
+        <ul class="submenu">
+            <li><a routerLink="/purchase-requisitions">Purchase Requisitions</a></li>
+            <li><a routerLink="/purchase-requisitions/approved">Approved Requisitions</a></li>
+        </ul>
+    </li>
 
-                <span>
-                    <i class="bi bi-people"></i>
-                    Human Resource
-                </span>
+    <!-- Vendor Management -->
+    <li class="menu">
+        <input type="checkbox" id="vendor">
+        <label for="vendor">
+            <span>
+                <i class="bi bi-building"></i>
+                Vendor Management
+            </span>
+            <i class="bi bi-chevron-down"></i>
+        </label>
 
-                <i class="bi bi-chevron-down"></i>
+        <ul class="submenu">
+            <li><a routerLink="/vendors">Vendors</a></li>
+            <li><a routerLink="/vendor-categories">Vendor Categories</a></li>
+        </ul>
+    </li>
 
-            </label>
+    <!-- RFQ -->
+    <li class="menu">
+        <input type="checkbox" id="rfq">
+        <label for="rfq">
+            <span>
+                <i class="bi bi-envelope-paper"></i>
+                RFQ Management
+            </span>
+            <i class="bi bi-chevron-down"></i>
+        </label>
 
-            <ul class="submenu">
+        <ul class="submenu">
+            <li><a routerLink="/rfq">Request For Quotations</a></li>
+            <li><a routerLink="/rfq/vendors">RFQ Vendors</a></li>
+        </ul>
+    </li>
 
-                <li><a href="#">Employees</a></li>
-                <li><a href="#">Departments</a></li>
-                <li><a href="#">Designations</a></li>
-                <li><a href="#">Attendance</a></li>
-                <li><a href="#">Leave Management</a></li>
+    <!-- Quotations -->
+    <li class="menu">
+        <input type="checkbox" id="quotation">
+        <label for="quotation">
+            <span>
+                <i class="bi bi-cash-stack"></i>
+                Quotations
+            </span>
+            <i class="bi bi-chevron-down"></i>
+        </label>
 
-            </ul>
+        <ul class="submenu">
+            <li><a routerLink="/quotations">Vendor Quotations</a></li>
+            <li><a routerLink="/vendor-selection">Vendor Selection</a></li>
+        </ul>
+    </li>
 
-        </li>
+    <!-- Purchase Orders -->
+    <li class="menu">
+        <input type="checkbox" id="po">
+        <label for="po">
+            <span>
+                <i class="bi bi-cart-check"></i>
+                Purchase Orders
+            </span>
+            <i class="bi bi-chevron-down"></i>
+        </label>
 
-        <li class="menu">
+        <ul class="submenu">
+            <li><a routerLink="/purchase-orders">Purchase Orders</a></li>
+            <li><a routerLink="/purchase-orders/open">Open Orders</a></li>
+            <li><a routerLink="/purchase-orders/closed">Closed Orders</a></li>
+        </ul>
+    </li>
 
-            <input type="checkbox" id="finance">
+    <!-- Goods Receipt -->
+    <li class="menu">
+        <input type="checkbox" id="grn">
+        <label for="grn">
+            <span>
+                <i class="bi bi-box-seam"></i>
+                Goods Receipt
+            </span>
+            <i class="bi bi-chevron-down"></i>
+        </label>
 
-            <label for="finance">
+        <ul class="submenu">
+            <li><a routerLink="/grn">Goods Receipt Notes</a></li>
+        </ul>
+    </li>
 
-                <span>
-                    <i class="bi bi-cash-stack"></i>
-                    Finance
-                </span>
-
-                <i class="bi bi-chevron-down"></i>
-
-            </label>
-
-            <ul class="submenu">
-
-                <li><a href="#">Accounts</a></li>
-                <li><a href="#">Payroll</a></li>
-                <li><a href="#">Expenses</a></li>
-                <li><a href="#">Invoices</a></li>
-
-            </ul>
-
-        </li>
-
-        <li class="menu">
-
-            <input type="checkbox" id="inventory">
-
-            <label for="inventory">
-
-                <span>
-                    <i class="bi bi-box"></i>
-                    Inventory
-                </span>
-
-                <i class="bi bi-chevron-down"></i>
-
-            </label>
-
-            <ul class="submenu">
-
-                <li><a href="#">Products</a></li>
-                <li><a href="#">Categories</a></li>
-                <li><a href="#">Stock</a></li>
-
-            </ul>
-
-        </li>
-
-        <li>
-
-            <a href="#">
+    <!-- Reports -->
+    <li class="menu">
+        <input type="checkbox" id="reports">
+        <label for="reports">
+            <span>
                 <i class="bi bi-bar-chart"></i>
                 Reports
-            </a>
+            </span>
+            <i class="bi bi-chevron-down"></i>
+        </label>
 
-        </li>
-
-        <li>
-
-            <a href="#">
-                <i class="bi bi-gear"></i>
-                Settings
-            </a>
-
-        </li>
-        }
+        <ul class="submenu">
+            <li><a routerLink="/reports/procurement">Procurement Report</a></li>
+            <li><a routerLink="/reports/vendor-performance">Vendor Performance</a></li>
+            <li><a routerLink="/reports/purchase-orders">Purchase Order Report</a></li>
+        </ul>
+    </li>
+}
 
         @if(role=="Department Head")
-        {
-            <li class="menu">
+{
+    <li>
+        <a routerLink="/dashboard">
+            <i class="bi bi-speedometer2"></i>
+            Dashboard
+        </a>
+    </li>
 
-            <input type="checkbox" id="hr">
+    <!-- Department Requests -->
+    <li class="menu">
+        <input type="checkbox" id="requests">
+        <label for="requests">
+            <span>
+                <i class="bi bi-file-earmark-text"></i>
+                Department Requests
+            </span>
+            <i class="bi bi-chevron-down"></i>
+        </label>
 
-            <label for="hr">
+        <ul class="submenu">
+            <li><a routerLink="/capex-requests">CAPEX Requests</a></li>
+            <li><a routerLink="/opex-requests">OPEX Requests</a></li>
+            <li><a routerLink="/purchase-requisitions">Purchase Requisitions</a></li>
+        </ul>
+    </li>
 
-                <span>
-                    <i class="bi bi-people"></i>
-                    Human Resource
-                </span>
+    <!-- Approvals -->
+    <li class="menu">
+        <input type="checkbox" id="approvals">
+        <label for="approvals">
+            <span>
+                <i class="bi bi-check2-square"></i>
+                Approvals
+            </span>
+            <i class="bi bi-chevron-down"></i>
+        </label>
 
-                <i class="bi bi-chevron-down"></i>
+        <ul class="submenu">
+            <li><a routerLink="/approvals/pending">Pending Approvals</a></li>
+            <li><a routerLink="/approvals/approved">Approved Requests</a></li>
+            <li><a routerLink="/approvals/rejected">Rejected Requests</a></li>
+        </ul>
+    </li>
 
-            </label>
+    <!-- Department -->
+    <li class="menu">
+        <input type="checkbox" id="department">
+        <label for="department">
+            <span>
+                <i class="bi bi-people"></i>
+                Department
+            </span>
+            <i class="bi bi-chevron-down"></i>
+        </label>
 
-            <ul class="submenu">
+        <ul class="submenu">
+            <li><a routerLink="/department/employees">Employees</a></li>
+            <li><a routerLink="/department/history">Request History</a></li>
+        </ul>
+    </li>
 
-                <li><a href="#">Employees</a></li>
-                <li><a href="#">Departments</a></li>
-                <li><a href="#">Designations</a></li>
-                <li><a href="#">Attendance</a></li>
-                <li><a href="#">Leave Management</a></li>
-
-            </ul>
-
-        </li>
-
-        <li class="menu">
-
-            <input type="checkbox" id="finance">
-
-            <label for="finance">
-
-                <span>
-                    <i class="bi bi-cash-stack"></i>
-                    Finance
-                </span>
-
-                <i class="bi bi-chevron-down"></i>
-
-            </label>
-
-            <ul class="submenu">
-
-                <li><a href="#">Accounts</a></li>
-                <li><a href="#">Payroll</a></li>
-                <li><a href="#">Expenses</a></li>
-                <li><a href="#">Invoices</a></li>
-
-            </ul>
-
-        </li>
-
-        <li class="menu">
-
-            <input type="checkbox" id="inventory">
-
-            <label for="inventory">
-
-                <span>
-                    <i class="bi bi-box"></i>
-                    Inventory
-                </span>
-
-                <i class="bi bi-chevron-down"></i>
-
-            </label>
-
-            <ul class="submenu">
-
-                <li><a href="#">Products</a></li>
-                <li><a href="#">Categories</a></li>
-                <li><a href="#">Stock</a></li>
-
-            </ul>
-
-        </li>
-
-        <li>
-
-            <a href="#">
+    <!-- Reports -->
+    <li class="menu">
+        <input type="checkbox" id="reports">
+        <label for="reports">
+            <span>
                 <i class="bi bi-bar-chart"></i>
                 Reports
-            </a>
+            </span>
+            <i class="bi bi-chevron-down"></i>
+        </label>
 
-        </li>
-
-        <li>
-
-            <a href="#">
-                <i class="bi bi-gear"></i>
-                Settings
-            </a>
-
-        </li>
-        }
+        <ul class="submenu">
+            <li><a routerLink="/reports/department">Department Report</a></li>
+            <li><a routerLink="/reports/approval">Approval Report</a></li>
+        </ul>
+    </li>
+}
 
         @if(role=="Employee")
-        {
-            <li class="menu">
+{
+    <li>
+        <a routerLink="/dashboard">
+            <i class="bi bi-speedometer2"></i>
+            Dashboard
+        </a>
+    </li>
 
-            <input type="checkbox" id="hr">
+    <!-- CAPEX -->
+    <li class="menu">
+        <input type="checkbox" id="capex">
+        <label for="capex">
+            <span>
+                <i class="bi bi-pc-display"></i>
+                CAPEX
+            </span>
+            <i class="bi bi-chevron-down"></i>
+        </label>
 
-            <label for="hr">
+        <ul class="submenu">
+            <li><a routerLink="/capex/create">New CAPEX Request</a></li>
+            <li><a routerLink="/capex/myrequests">My CAPEX Requests</a></li>
+        </ul>
+    </li>
 
-                <span>
-                    <i class="bi bi-people"></i>
-                    Human Resource
-                </span>
+    <!-- OPEX -->
+    <li class="menu">
+        <input type="checkbox" id="opex">
+        <label for="opex">
+            <span>
+                <i class="bi bi-cash-stack"></i>
+                OPEX
+            </span>
+            <i class="bi bi-chevron-down"></i>
+        </label>
 
-                <i class="bi bi-chevron-down"></i>
+        <ul class="submenu">
+            <li><a routerLink="/opex/create">New OPEX Request</a></li>
+            <li><a routerLink="/opex/myrequests">My OPEX Requests</a></li>
+        </ul>
+    </li>
 
-            </label>
+    <!-- Purchase Requisition -->
+    <li class="menu">
+        <input type="checkbox" id="pr">
+        <label for="pr">
+            <span>
+                <i class="bi bi-file-earmark-text"></i>
+                Purchase Requisition
+            </span>
+            <i class="bi bi-chevron-down"></i>
+        </label>
 
-            <ul class="submenu">
+        <ul class="submenu">
+            <li><a routerLink="/purchase-requisition/create">New Requisition</a></li>
+            <li><a routerLink="/purchase-requisition/myrequests">My Requisitions</a></li>
+        </ul>
+    </li>
 
-                <li><a href="#">Employees</a></li>
-                <li><a href="#">Departments</a></li>
-                <li><a href="#">Designations</a></li>
-                <li><a href="#">Attendance</a></li>
-                <li><a href="#">Leave Management</a></li>
+    <!-- My Requests -->
+    <li class="menu">
+        <input type="checkbox" id="requests">
+        <label for="requests">
+            <span>
+                <i class="bi bi-list-check"></i>
+                My Requests
+            </span>
+            <i class="bi bi-chevron-down"></i>
+        </label>
 
-            </ul>
+        <ul class="submenu">
+            <li><a routerLink="/requests/pending">Pending</a></li>
+            <li><a routerLink="/requests/approved">Approved</a></li>
+            <li><a routerLink="/requests/rejected">Rejected</a></li>
+        </ul>
+    </li>
 
-        </li>
-
-        <li class="menu">
-
-            <input type="checkbox" id="finance">
-
-            <label for="finance">
-
-                <span>
-                    <i class="bi bi-cash-stack"></i>
-                    Finance
-                </span>
-
-                <i class="bi bi-chevron-down"></i>
-
-            </label>
-
-            <ul class="submenu">
-
-                <li><a href="#">Accounts</a></li>
-                <li><a href="#">Payroll</a></li>
-                <li><a href="#">Expenses</a></li>
-                <li><a href="#">Invoices</a></li>
-
-            </ul>
-
-        </li>
-
-        <li class="menu">
-
-            <input type="checkbox" id="inventory">
-
-            <label for="inventory">
-
-                <span>
-                    <i class="bi bi-box"></i>
-                    Inventory
-                </span>
-
-                <i class="bi bi-chevron-down"></i>
-
-            </label>
-
-            <ul class="submenu">
-
-                <li><a href="#">Products</a></li>
-                <li><a href="#">Categories</a></li>
-                <li><a href="#">Stock</a></li>
-
-            </ul>
-
-        </li>
-
-        <li>
-
-            <a href="#">
+    <!-- Reports -->
+    <li class="menu">
+        <input type="checkbox" id="reports">
+        <label for="reports">
+            <span>
                 <i class="bi bi-bar-chart"></i>
                 Reports
-            </a>
+            </span>
+            <i class="bi bi-chevron-down"></i>
+        </label>
 
-        </li>
+        <ul class="submenu">
+            <li><a routerLink="/reports/myrequests">My Request Report</a></li>
+        </ul>
+    </li>
 
-        <li>
-
-            <a href="#">
-                <i class="bi bi-gear"></i>
-                Settings
-            </a>
-
-        </li>
-        }
+    <!-- Profile -->
+    <li>
+        <a routerLink="/profile">
+            <i class="bi bi-person-circle"></i>
+            My Profile
+        </a>
+    </li>
+}
 
         @if(role=="Auditor")
-        {
-            <li class="menu">
+{
+    <li>
+        <a routerLink="/dashboard">
+            <i class="bi bi-speedometer2"></i>
+            Dashboard
+        </a>
+    </li>
 
-            <input type="checkbox" id="hr">
+    <!-- Audit Logs -->
+    <li class="menu">
+        <input type="checkbox" id="audit">
+        <label for="audit">
+            <span>
+                <i class="bi bi-clock-history"></i>
+                Audit Logs
+            </span>
+            <i class="bi bi-chevron-down"></i>
+        </label>
 
-            <label for="hr">
+        <ul class="submenu">
+            <li><a routerLink="/audit/user-activity">User Activity</a></li>
+            <li><a routerLink="/audit/login-history">Login History</a></li>
+            <li><a routerLink="/audit/approval-history">Approval History</a></li>
+            <li><a routerLink="/audit/payment-history">Payment History</a></li>
+            <li><a routerLink="/audit/journal-history">Journal Entries</a></li>
+        </ul>
+    </li>
 
-                <span>
-                    <i class="bi bi-people"></i>
-                    Human Resource
-                </span>
+    <!-- Transactions -->
+    <li class="menu">
+        <input type="checkbox" id="transactions">
+        <label for="transactions">
+            <span>
+                <i class="bi bi-search"></i>
+                Transactions
+            </span>
+            <i class="bi bi-chevron-down"></i>
+        </label>
 
-                <i class="bi bi-chevron-down"></i>
+        <ul class="submenu">
+            <li><a routerLink="/purchase-orders">Purchase Orders</a></li>
+            <li><a routerLink="/grn">Goods Receipt Notes</a></li>
+            <li><a routerLink="/accounts-payable">Accounts Payable</a></li>
+            <li><a routerLink="/accounts-receivable">Accounts Receivable</a></li>
+            <li><a routerLink="/payments">Payments</a></li>
+            <li><a routerLink="/general-ledger">General Ledger</a></li>
+        </ul>
+    </li>
 
-            </label>
-
-            <ul class="submenu">
-
-                <li><a href="#">Employees</a></li>
-                <li><a href="#">Departments</a></li>
-                <li><a href="#">Designations</a></li>
-                <li><a href="#">Attendance</a></li>
-                <li><a href="#">Leave Management</a></li>
-
-            </ul>
-
-        </li>
-
-        <li class="menu">
-
-            <input type="checkbox" id="finance">
-
-            <label for="finance">
-
-                <span>
-                    <i class="bi bi-cash-stack"></i>
-                    Finance
-                </span>
-
-                <i class="bi bi-chevron-down"></i>
-
-            </label>
-
-            <ul class="submenu">
-
-                <li><a href="#">Accounts</a></li>
-                <li><a href="#">Payroll</a></li>
-                <li><a href="#">Expenses</a></li>
-                <li><a href="#">Invoices</a></li>
-
-            </ul>
-
-        </li>
-
-        <li class="menu">
-
-            <input type="checkbox" id="inventory">
-
-            <label for="inventory">
-
-                <span>
-                    <i class="bi bi-box"></i>
-                    Inventory
-                </span>
-
-                <i class="bi bi-chevron-down"></i>
-
-            </label>
-
-            <ul class="submenu">
-
-                <li><a href="#">Products</a></li>
-                <li><a href="#">Categories</a></li>
-                <li><a href="#">Stock</a></li>
-
-            </ul>
-
-        </li>
-
-        <li>
-
-            <a href="#">
+    <!-- Reports -->
+    <li class="menu">
+        <input type="checkbox" id="reports">
+        <label for="reports">
+            <span>
                 <i class="bi bi-bar-chart"></i>
                 Reports
-            </a>
+            </span>
+            <i class="bi bi-chevron-down"></i>
+        </label>
 
-        </li>
-
-        <li>
-
-            <a href="#">
-                <i class="bi bi-gear"></i>
-                Settings
-            </a>
-
-        </li>
-        }
+        <ul class="submenu">
+            <li><a routerLink="/reports/audit">Audit Report</a></li>
+            <li><a routerLink="/reports/financial-summary">Financial Summary</a></li>
+            <li><a routerLink="/reports/vendor-spend">Vendor Spend Report</a></li>
+            <li><a routerLink="/reports/profit-loss">Profit & Loss</a></li>
+            <li><a routerLink="/reports/balance-sheet">Balance Sheet</a></li>
+        </ul>
+    </li>
+}
 
         @if(role=="CFO")
-        {
-            <li class="menu">
+{
+    <li>
+        <a routerLink="/dashboard">
+            <i class="bi bi-speedometer2"></i>
+            Dashboard
+        </a>
+    </li>
 
-            <input type="checkbox" id="hr">
+    <!-- Executive Approvals -->
+    <li class="menu">
+        <input type="checkbox" id="approvals">
+        <label for="approvals">
+            <span>
+                <i class="bi bi-check2-circle"></i>
+                Executive Approvals
+            </span>
+            <i class="bi bi-chevron-down"></i>
+        </label>
 
-            <label for="hr">
+        <ul class="submenu">
+            <li><a routerLink="/approvals/pending">Pending Approvals</a></li>
+            <li><a routerLink="/approvals/high-value">High Value Requests</a></li>
+            <li><a routerLink="/approvals/history">Approval History</a></li>
+        </ul>
+    </li>
 
-                <span>
-                    <i class="bi bi-people"></i>
-                    Human Resource
-                </span>
+    <!-- Financial Overview -->
+    <li class="menu">
+        <input type="checkbox" id="finance">
+        <label for="finance">
+            <span>
+                <i class="bi bi-bank"></i>
+                Financial Overview
+            </span>
+            <i class="bi bi-chevron-down"></i>
+        </label>
 
-                <i class="bi bi-chevron-down"></i>
+        <ul class="submenu">
+            <li><a routerLink="/general-ledger">General Ledger</a></li>
+            <li><a routerLink="/accounts-payable">Accounts Payable</a></li>
+            <li><a routerLink="/accounts-receivable">Accounts Receivable</a></li>
+            <li><a routerLink="/payments">Payments</a></li>
+        </ul>
+    </li>
 
-            </label>
-
-            <ul class="submenu">
-
-                <li><a href="#">Employees</a></li>
-                <li><a href="#">Departments</a></li>
-                <li><a href="#">Designations</a></li>
-                <li><a href="#">Attendance</a></li>
-                <li><a href="#">Leave Management</a></li>
-
-            </ul>
-
-        </li>
-
-        <li class="menu">
-
-            <input type="checkbox" id="finance">
-
-            <label for="finance">
-
-                <span>
-                    <i class="bi bi-cash-stack"></i>
-                    Finance
-                </span>
-
-                <i class="bi bi-chevron-down"></i>
-
-            </label>
-
-            <ul class="submenu">
-
-                <li><a href="#">Accounts</a></li>
-                <li><a href="#">Payroll</a></li>
-                <li><a href="#">Expenses</a></li>
-                <li><a href="#">Invoices</a></li>
-
-            </ul>
-
-        </li>
-
-        <li class="menu">
-
-            <input type="checkbox" id="inventory">
-
-            <label for="inventory">
-
-                <span>
-                    <i class="bi bi-box"></i>
-                    Inventory
-                </span>
-
-                <i class="bi bi-chevron-down"></i>
-
-            </label>
-
-            <ul class="submenu">
-
-                <li><a href="#">Products</a></li>
-                <li><a href="#">Categories</a></li>
-                <li><a href="#">Stock</a></li>
-
-            </ul>
-
-        </li>
-
-        <li>
-
-            <a href="#">
+    <!-- Reports -->
+    <li class="menu">
+        <input type="checkbox" id="reports">
+        <label for="reports">
+            <span>
                 <i class="bi bi-bar-chart"></i>
                 Reports
-            </a>
+            </span>
+            <i class="bi bi-chevron-down"></i>
+        </label>
 
-        </li>
+        <ul class="submenu">
+            <li><a routerLink="/reports/profit-loss">Profit & Loss</a></li>
+            <li><a routerLink="/reports/balance-sheet">Balance Sheet</a></li>
+            <li><a routerLink="/reports/cash-flow">Cash Flow Statement</a></li>
+            <li><a routerLink="/reports/budget-variance">Budget Variance</a></li>
+            <li><a routerLink="/reports/vendor-spend">Vendor Spend</a></li>
+            <li><a routerLink="/reports/financial-summary">Financial Summary</a></li>
+        </ul>
+    </li>
 
-        <li>
+    <!-- Analytics -->
+    <li class="menu">
+        <input type="checkbox" id="analytics">
+        <label for="analytics">
+            <span>
+                <i class="bi bi-graph-up-arrow"></i>
+                Analytics
+            </span>
+            <i class="bi bi-chevron-down"></i>
+        </label>
 
-            <a href="#">
-                <i class="bi bi-gear"></i>
-                Settings
-            </a>
+        <ul class="submenu">
+            <li><a routerLink="/analytics/revenue">Revenue Analysis</a></li>
+            <li><a routerLink="/analytics/expenses">Expense Analysis</a></li>
+            <li><a routerLink="/analytics/budget">Budget Utilization</a></li>
+            <li><a routerLink="/analytics/procurement">Procurement Analysis</a></li>
+        </ul>
+    </li>
 
-        </li>
-        }
+    <!-- Audit -->
+    <li>
+        <a routerLink="/audit-logs">
+            <i class="bi bi-clock-history"></i>
+            Audit Logs
+        </a>
+    </li>
+}
+@if(role=="Vendor")
+{
+    <li>
+        <a routerLink="/dashboard">
+            <i class="bi bi-speedometer2"></i>
+            Dashboard
+        </a>
+    </li>
+
+    <!-- RFQs -->
+    <li class="menu">
+        <input type="checkbox" id="rfq">
+        <label for="rfq">
+            <span>
+                <i class="bi bi-envelope-paper"></i>
+                RFQs
+            </span>
+            <i class="bi bi-chevron-down"></i>
+        </label>
+
+        <ul class="submenu">
+            <li><a routerLink="/vendor/rfqs">Available RFQs</a></li>
+            <li><a routerLink="/vendor/quotations">My Quotations</a></li>
+        </ul>
+    </li>
+
+    <!-- Orders -->
+    <li class="menu">
+        <input type="checkbox" id="orders">
+        <label for="orders">
+            <span>
+                <i class="bi bi-cart-check"></i>
+                Orders
+            </span>
+            <i class="bi bi-chevron-down"></i>
+        </label>
+
+        <ul class="submenu">
+            <li><a routerLink="/vendor/purchase-orders">Purchase Orders</a></li>
+            <li><a routerLink="/vendor/grns">Goods Receipts</a></li>
+        </ul>
+    </li>
+
+    <!-- Payments -->
+    <li class="menu">
+        <input type="checkbox" id="payments">
+        <label for="payments">
+            <span>
+                <i class="bi bi-bank"></i>
+                Payments
+            </span>
+            <i class="bi bi-chevron-down"></i>
+        </label>
+
+        <ul class="submenu">
+            <li><a routerLink="/vendor/invoices">Invoices</a></li>
+            <li><a routerLink="/vendor/payment-status">Payment Status</a></li>
+        </ul>
+    </li>
+
+    <li>
+        <a routerLink="/vendor/profile">
+            <i class="bi bi-person-circle"></i>
+            My Profile
+        </a>
+    </li>
+}
+
+@if(role=="Accountant")
+{
+    <li>
+        <a routerLink="/dashboard">
+            <i class="bi bi-speedometer2"></i>
+            Dashboard
+        </a>
+    </li>
+
+    <li class="menu">
+        <input type="checkbox" id="ap">
+        <label for="ap">
+            <span>
+                <i class="bi bi-credit-card"></i>
+                Accounts Payable
+            </span>
+            <i class="bi bi-chevron-down"></i>
+        </label>
+
+        <ul class="submenu">
+            <li><a routerLink="/ap/invoices">Vendor Invoices</a></li>
+            <li><a routerLink="/ap/payments">Vendor Payments</a></li>
+        </ul>
+    </li>
+
+    <li class="menu">
+        <input type="checkbox" id="ar">
+        <label for="ar">
+            <span>
+                <i class="bi bi-cash-coin"></i>
+                Accounts Receivable
+            </span>
+            <i class="bi bi-chevron-down"></i>
+        </label>
+
+        <ul class="submenu">
+            <li><a routerLink="/ar/invoices">Customer Invoices</a></li>
+            <li><a routerLink="/ar/receipts">Customer Receipts</a></li>
+        </ul>
+    </li>
+
+    <li class="menu">
+        <input type="checkbox" id="accounting">
+        <label for="accounting">
+            <span>
+                <i class="bi bi-journal-bookmark"></i>
+                Accounting
+            </span>
+            <i class="bi bi-chevron-down"></i>
+        </label>
+
+        <ul class="submenu">
+            <li><a routerLink="/journal-entries">Journal Entries</a></li>
+            <li><a routerLink="/general-ledger">General Ledger</a></li>
+        </ul>
+    </li>
+
+    <li>
+        <a routerLink="/payments">
+            <i class="bi bi-bank"></i>
+            Payments
+        </a>
+    </li>
+}
+
 
     </ul>
 
