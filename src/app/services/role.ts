@@ -5,7 +5,7 @@ import { Injectable } from '@angular/core';
 })
 export class RoleService {
 
-  private role = 'Finance Manager';
+  private role = 'Employee';
 
   getRole() {
     return this.role;
