@@ -1,0 +1,802 @@
+<div class="sidebar">
+
+    
+
+    <ul class="menu">
+
+        
+
+        @if(role=="Administrator")
+        {
+            <li class="menu">
+
+            <input type="checkbox" id="hr">
+
+            <label for="hr">
+
+                <span>
+                    <i class="bi bi-people"></i>
+                    Human Resource
+                </span>
+
+                <i class="bi bi-chevron-down"></i>
+
+            </label>
+
+            <ul class="submenu">
+
+                <li><a href="#">Employees</a></li>
+                <li><a href="#">Departments</a></li>
+                <li><a href="#">Designations</a></li>
+                <li><a href="#">Attendance</a></li>
+                <li><a href="#">Leave Management</a></li>
+
+            </ul>
+
+        </li>
+
+        <li class="menu">
+
+            <input type="checkbox" id="finance">
+
+            <label for="finance">
+
+                <span>
+                    <i class="bi bi-cash-stack"></i>
+                    Finance
+                </span>
+
+                <i class="bi bi-chevron-down"></i>
+
+            </label>
+
+            <ul class="submenu">
+
+                <li><a href="#">Accounts</a></li>
+                <li><a href="#">Payroll</a></li>
+                <li><a href="#">Expenses</a></li>
+                <li><a href="#">Invoices</a></li>
+
+            </ul>
+
+        </li>
+
+        <li class="menu">
+
+            <input type="checkbox" id="inventory">
+
+            <label for="inventory">
+
+                <span>
+                    <i class="bi bi-box"></i>
+                    Inventory
+                </span>
+
+                <i class="bi bi-chevron-down"></i>
+
+            </label>
+
+            <ul class="submenu">
+
+                <li><a href="#">Products</a></li>
+                <li><a href="#">Categories</a></li>
+                <li><a href="#">Stock</a></li>
+
+            </ul>
+
+        </li>
+
+        <li>
+
+            <a href="#">
+                <i class="bi bi-bar-chart"></i>
+                Reports
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="#">
+                <i class="bi bi-gear"></i>
+                Settings
+            </a>
+
+        </li>
+        }
+
+        @if(role=="Finance Manager")
+        {
+            <li class="menu">
+
+            <input type="checkbox" id="hr">
+
+            <label for="hr">
+
+                <span>
+                    <i class="bi bi-people"></i>
+                    Human Resource
+                </span>
+
+                <i class="bi bi-chevron-down"></i>
+
+            </label>
+
+            <ul class="submenu">
+
+                <li><a href="#">Employees</a></li>
+                <li><a href="#">Departments</a></li>
+                <li><a href="#">Designations</a></li>
+                <li><a href="#">Attendance</a></li>
+                <li><a href="#">Leave Management</a></li>
+
+            </ul>
+
+        </li>
+
+        <li class="menu">
+
+            <input type="checkbox" id="finance">
+
+            <label for="finance">
+
+                <span>
+                    <i class="bi bi-cash-stack"></i>
+                    Finance
+                </span>
+
+                <i class="bi bi-chevron-down"></i>
+
+            </label>
+
+            <ul class="submenu">
+
+                <li><a href="#">Accounts</a></li>
+                <li><a href="#">Payroll</a></li>
+                <li><a href="#">Expenses</a></li>
+                <li><a href="#">Invoices</a></li>
+
+            </ul>
+
+        </li>
+
+        <li class="menu">
+
+            <input type="checkbox" id="inventory">
+
+            <label for="inventory">
+
+                <span>
+                    <i class="bi bi-box"></i>
+                    Inventory
+                </span>
+
+                <i class="bi bi-chevron-down"></i>
+
+            </label>
+
+            <ul class="submenu">
+
+                <li><a href="#">Products</a></li>
+                <li><a href="#">Categories</a></li>
+                <li><a href="#">Stock</a></li>
+
+            </ul>
+
+        </li>
+
+        <li>
+
+            <a href="#">
+                <i class="bi bi-bar-chart"></i>
+                Reports
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="#">
+                <i class="bi bi-gear"></i>
+                Settings
+            </a>
+
+        </li>
+        }
+
+        @if(role=="Employee")
+        {
+            <li class="menu">
+
+            <input type="checkbox" id="hr">
+
+            <label for="hr">
+
+                <span>
+                    <i class="bi bi-people"></i>
+                    Human Resource
+                </span>
+
+                <i class="bi bi-chevron-down"></i>
+
+            </label>
+
+            <ul class="submenu">
+
+                <li><a href="#">Employees</a></li>
+                <li><a href="#">Departments</a></li>
+                <li><a href="#">Designations</a></li>
+                <li><a href="#">Attendance</a></li>
+                <li><a href="#">Leave Management</a></li>
+
+            </ul>
+
+        </li>
+
+        <li class="menu">
+
+            <input type="checkbox" id="finance">
+
+            <label for="finance">
+
+                <span>
+                    <i class="bi bi-cash-stack"></i>
+                    Finance
+                </span>
+
+                <i class="bi bi-chevron-down"></i>
+
+            </label>
+
+            <ul class="submenu">
+
+                <li><a href="#">Accounts</a></li>
+                <li><a href="#">Payroll</a></li>
+                <li><a href="#">Expenses</a></li>
+                <li><a href="#">Invoices</a></li>
+
+            </ul>
+
+        </li>
+
+        <li class="menu">
+
+            <input type="checkbox" id="inventory">
+
+            <label for="inventory">
+
+                <span>
+                    <i class="bi bi-box"></i>
+                    Inventory
+                </span>
+
+                <i class="bi bi-chevron-down"></i>
+
+            </label>
+
+            <ul class="submenu">
+
+                <li><a href="#">Products</a></li>
+                <li><a href="#">Categories</a></li>
+                <li><a href="#">Stock</a></li>
+
+            </ul>
+
+        </li>
+
+        <li>
+
+            <a href="#">
+                <i class="bi bi-bar-chart"></i>
+                Reports
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="#">
+                <i class="bi bi-gear"></i>
+                Settings
+            </a>
+
+        </li>
+        }
+        @if(role=="Procurement Manager")
+        {
+            <li class="menu">
+
+            <input type="checkbox" id="hr">
+
+            <label for="hr">
+
+                <span>
+                    <i class="bi bi-people"></i>
+                    Human Resource
+                </span>
+
+                <i class="bi bi-chevron-down"></i>
+
+            </label>
+
+            <ul class="submenu">
+
+                <li><a href="#">Employees</a></li>
+                <li><a href="#">Departments</a></li>
+                <li><a href="#">Designations</a></li>
+                <li><a href="#">Attendance</a></li>
+                <li><a href="#">Leave Management</a></li>
+
+            </ul>
+
+        </li>
+
+        <li class="menu">
+
+            <input type="checkbox" id="finance">
+
+            <label for="finance">
+
+                <span>
+                    <i class="bi bi-cash-stack"></i>
+                    Finance
+                </span>
+
+                <i class="bi bi-chevron-down"></i>
+
+            </label>
+
+            <ul class="submenu">
+
+                <li><a href="#">Accounts</a></li>
+                <li><a href="#">Payroll</a></li>
+                <li><a href="#">Expenses</a></li>
+                <li><a href="#">Invoices</a></li>
+
+            </ul>
+
+        </li>
+
+        <li class="menu">
+
+            <input type="checkbox" id="inventory">
+
+            <label for="inventory">
+
+                <span>
+                    <i class="bi bi-box"></i>
+                    Inventory
+                </span>
+
+                <i class="bi bi-chevron-down"></i>
+
+            </label>
+
+            <ul class="submenu">
+
+                <li><a href="#">Products</a></li>
+                <li><a href="#">Categories</a></li>
+                <li><a href="#">Stock</a></li>
+
+            </ul>
+
+        </li>
+
+        <li>
+
+            <a href="#">
+                <i class="bi bi-bar-chart"></i>
+                Reports
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="#">
+                <i class="bi bi-gear"></i>
+                Settings
+            </a>
+
+        </li>
+        }
+
+        @if(role=="Department Head")
+        {
+            <li class="menu">
+
+            <input type="checkbox" id="hr">
+
+            <label for="hr">
+
+                <span>
+                    <i class="bi bi-people"></i>
+                    Human Resource
+                </span>
+
+                <i class="bi bi-chevron-down"></i>
+
+            </label>
+
+            <ul class="submenu">
+
+                <li><a href="#">Employees</a></li>
+                <li><a href="#">Departments</a></li>
+                <li><a href="#">Designations</a></li>
+                <li><a href="#">Attendance</a></li>
+                <li><a href="#">Leave Management</a></li>
+
+            </ul>
+
+        </li>
+
+        <li class="menu">
+
+            <input type="checkbox" id="finance">
+
+            <label for="finance">
+
+                <span>
+                    <i class="bi bi-cash-stack"></i>
+                    Finance
+                </span>
+
+                <i class="bi bi-chevron-down"></i>
+
+            </label>
+
+            <ul class="submenu">
+
+                <li><a href="#">Accounts</a></li>
+                <li><a href="#">Payroll</a></li>
+                <li><a href="#">Expenses</a></li>
+                <li><a href="#">Invoices</a></li>
+
+            </ul>
+
+        </li>
+
+        <li class="menu">
+
+            <input type="checkbox" id="inventory">
+
+            <label for="inventory">
+
+                <span>
+                    <i class="bi bi-box"></i>
+                    Inventory
+                </span>
+
+                <i class="bi bi-chevron-down"></i>
+
+            </label>
+
+            <ul class="submenu">
+
+                <li><a href="#">Products</a></li>
+                <li><a href="#">Categories</a></li>
+                <li><a href="#">Stock</a></li>
+
+            </ul>
+
+        </li>
+
+        <li>
+
+            <a href="#">
+                <i class="bi bi-bar-chart"></i>
+                Reports
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="#">
+                <i class="bi bi-gear"></i>
+                Settings
+            </a>
+
+        </li>
+        }
+
+        @if(role=="Employee")
+        {
+            <li class="menu">
+
+            <input type="checkbox" id="hr">
+
+            <label for="hr">
+
+                <span>
+                    <i class="bi bi-people"></i>
+                    Human Resource
+                </span>
+
+                <i class="bi bi-chevron-down"></i>
+
+            </label>
+
+            <ul class="submenu">
+
+                <li><a href="#">Employees</a></li>
+                <li><a href="#">Departments</a></li>
+                <li><a href="#">Designations</a></li>
+                <li><a href="#">Attendance</a></li>
+                <li><a href="#">Leave Management</a></li>
+
+            </ul>
+
+        </li>
+
+        <li class="menu">
+
+            <input type="checkbox" id="finance">
+
+            <label for="finance">
+
+                <span>
+                    <i class="bi bi-cash-stack"></i>
+                    Finance
+                </span>
+
+                <i class="bi bi-chevron-down"></i>
+
+            </label>
+
+            <ul class="submenu">
+
+                <li><a href="#">Accounts</a></li>
+                <li><a href="#">Payroll</a></li>
+                <li><a href="#">Expenses</a></li>
+                <li><a href="#">Invoices</a></li>
+
+            </ul>
+
+        </li>
+
+        <li class="menu">
+
+            <input type="checkbox" id="inventory">
+
+            <label for="inventory">
+
+                <span>
+                    <i class="bi bi-box"></i>
+                    Inventory
+                </span>
+
+                <i class="bi bi-chevron-down"></i>
+
+            </label>
+
+            <ul class="submenu">
+
+                <li><a href="#">Products</a></li>
+                <li><a href="#">Categories</a></li>
+                <li><a href="#">Stock</a></li>
+
+            </ul>
+
+        </li>
+
+        <li>
+
+            <a href="#">
+                <i class="bi bi-bar-chart"></i>
+                Reports
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="#">
+                <i class="bi bi-gear"></i>
+                Settings
+            </a>
+
+        </li>
+        }
+
+        @if(role=="Auditor")
+        {
+            <li class="menu">
+
+            <input type="checkbox" id="hr">
+
+            <label for="hr">
+
+                <span>
+                    <i class="bi bi-people"></i>
+                    Human Resource
+                </span>
+
+                <i class="bi bi-chevron-down"></i>
+
+            </label>
+
+            <ul class="submenu">
+
+                <li><a href="#">Employees</a></li>
+                <li><a href="#">Departments</a></li>
+                <li><a href="#">Designations</a></li>
+                <li><a href="#">Attendance</a></li>
+                <li><a href="#">Leave Management</a></li>
+
+            </ul>
+
+        </li>
+
+        <li class="menu">
+
+            <input type="checkbox" id="finance">
+
+            <label for="finance">
+
+                <span>
+                    <i class="bi bi-cash-stack"></i>
+                    Finance
+                </span>
+
+                <i class="bi bi-chevron-down"></i>
+
+            </label>
+
+            <ul class="submenu">
+
+                <li><a href="#">Accounts</a></li>
+                <li><a href="#">Payroll</a></li>
+                <li><a href="#">Expenses</a></li>
+                <li><a href="#">Invoices</a></li>
+
+            </ul>
+
+        </li>
+
+        <li class="menu">
+
+            <input type="checkbox" id="inventory">
+
+            <label for="inventory">
+
+                <span>
+                    <i class="bi bi-box"></i>
+                    Inventory
+                </span>
+
+                <i class="bi bi-chevron-down"></i>
+
+            </label>
+
+            <ul class="submenu">
+
+                <li><a href="#">Products</a></li>
+                <li><a href="#">Categories</a></li>
+                <li><a href="#">Stock</a></li>
+
+            </ul>
+
+        </li>
+
+        <li>
+
+            <a href="#">
+                <i class="bi bi-bar-chart"></i>
+                Reports
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="#">
+                <i class="bi bi-gear"></i>
+                Settings
+            </a>
+
+        </li>
+        }
+
+        @if(role=="CFO")
+        {
+            <li class="menu">
+
+            <input type="checkbox" id="hr">
+
+            <label for="hr">
+
+                <span>
+                    <i class="bi bi-people"></i>
+                    Human Resource
+                </span>
+
+                <i class="bi bi-chevron-down"></i>
+
+            </label>
+
+            <ul class="submenu">
+
+                <li><a href="#">Employees</a></li>
+                <li><a href="#">Departments</a></li>
+                <li><a href="#">Designations</a></li>
+                <li><a href="#">Attendance</a></li>
+                <li><a href="#">Leave Management</a></li>
+
+            </ul>
+
+        </li>
+
+        <li class="menu">
+
+            <input type="checkbox" id="finance">
+
+            <label for="finance">
+
+                <span>
+                    <i class="bi bi-cash-stack"></i>
+                    Finance
+                </span>
+
+                <i class="bi bi-chevron-down"></i>
+
+            </label>
+
+            <ul class="submenu">
+
+                <li><a href="#">Accounts</a></li>
+                <li><a href="#">Payroll</a></li>
+                <li><a href="#">Expenses</a></li>
+                <li><a href="#">Invoices</a></li>
+
+            </ul>
+
+        </li>
+
+        <li class="menu">
+
+            <input type="checkbox" id="inventory">
+
+            <label for="inventory">
+
+                <span>
+                    <i class="bi bi-box"></i>
+                    Inventory
+                </span>
+
+                <i class="bi bi-chevron-down"></i>
+
+            </label>
+
+            <ul class="submenu">
+
+                <li><a href="#">Products</a></li>
+                <li><a href="#">Categories</a></li>
+                <li><a href="#">Stock</a></li>
+
+            </ul>
+
+        </li>
+
+        <li>
+
+            <a href="#">
+                <i class="bi bi-bar-chart"></i>
+                Reports
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="#">
+                <i class="bi bi-gear"></i>
+                Settings
+            </a>
+
+        </li>
+        }
+
+    </ul>
+
+</div>

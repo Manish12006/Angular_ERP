@@ -1,0 +1,137 @@
+.navbar{
+
+    height:70px;
+    background:#ffffff !important;
+    border-bottom:1px solid #E2E8F0;
+    padding:0 30px;
+}
+
+.navbar-brand{
+
+    font-size:24px;
+    font-weight:700;
+    color:#2563EB !important;
+    letter-spacing:.5px;
+
+}
+
+.right-section{
+
+    display:flex;
+    align-items:center;
+    gap:25px;
+}
+
+.notification{
+
+    font-size:22px;
+    color:#64748B;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.notification:hover{
+
+    color:#2563EB;
+    transform:scale(1.1);
+
+}
+
+.user{
+
+    display:flex;
+    align-items:center;
+    gap:15px;
+    cursor:pointer;
+}
+
+.user img{
+
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    border:2px solid #2563EB;
+
+}
+
+.user-info{
+
+    display:flex;
+    flex-direction:column;
+    line-height:1.2;
+
+}
+
+.user-info h6{
+
+    margin:0;
+    font-weight:600;
+    color:#1E293B;
+
+}
+
+.user-info span{
+
+    color:#64748B;
+    font-size:13px;
+
+}
+
+.dropdown-menu{
+
+    border:none;
+    border-radius:12px;
+    box-shadow:0 5px 25px rgba(0,0,0,.12);
+
+}
+
+.dropdown-item{
+
+    padding:12px 18px;
+
+}
+
+.dropdown-item:hover{
+
+    background:#EFF6FF;
+    color:#2563EB;
+
+}
+
+.navbar h6{
+    color:#1E293B !important;
+}
+
+.navbar span{
+    color:#64748B !important;
+}
+
+.navbar-brand{
+    color:#2563EB !important;
+}
+
+.logout-btn{
+
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    padding:10px 18px;
+
+    border:none;
+    border-radius:8px;
+
+    background:#2563EB;
+    color:white;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.logout-btn:hover{
+
+    background:#1D4ED8;
+
+}

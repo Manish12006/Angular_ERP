@@ -1,0 +1,22 @@
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
+import { RoleService } from '../../services/role';
+
+@Component({
+  selector: 'app-sidebar',
+  standalone: true,
+  imports: [CommonModule, RouterModule],
+  templateUrl: './sidebar.html',
+  styleUrl: './sidebar.scss'
+})
+export class Sidebar {
+
+  role = '';
+
+  constructor(private roleService: RoleService) {
+    this.role = this.roleService.getRole();
+  }
+
+  
+}
