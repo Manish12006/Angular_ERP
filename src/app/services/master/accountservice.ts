@@ -25,7 +25,7 @@ export class Accountservice {
     }
 
     puturl = "https://localhost:7271/api/v1/accountmasters/4?type=Income"
-
+    
     putaccount(model: any) {
 
         return this.http.put<any>(

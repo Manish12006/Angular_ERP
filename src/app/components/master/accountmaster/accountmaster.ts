@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { Accountservice } from '../../../services/master/accountservice';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { RoleService } from '../../../services/role';
 
 @Component({
   selector: 'app-accountmaster',
@@ -10,9 +11,12 @@ import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angul
   styleUrl: './accountmaster.scss',
 })
 export class Accountmaster implements OnInit {
-  constructor(private accserv: Accountservice, private cd: ChangeDetectorRef) {
+  role = '';
+  constructor(private accserv: Accountservice, private cd: ChangeDetectorRef,private roleService: RoleService) {
     this.getAcctype();
+    this.role = this.roleService.getRole();
   }
+
 
   filterType = new FormControl('');
   selectedType = '';

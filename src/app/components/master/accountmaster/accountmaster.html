@@ -6,7 +6,7 @@
         <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
             <h4 class="mb-0">Account Master</h4>
 
-            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+            <button type="button" *ngif="role === 'Administrator' || role === 'Accountant'" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
                 Add Account
             </button>
         </div>
@@ -52,7 +52,7 @@
                             <th>Account Name</th>
                             <th>Account Type</th>
                             <th>Status</th>
-                            <th width="150">Action</th>
+                            <th width="150" *ngIf="role === 'Administrator' || role === 'Accountant'" >Action</th>  
                         </tr>
                     </thead>
 
@@ -85,7 +85,7 @@
                                 }
                             </td>
 
-                            <td>
+                            <td *ngIf="role === 'Administrator' || role === 'Accountant'" >
 
                                 <button type="button" class="btn btn-warning btn-sm me-2" data-bs-toggle="modal"
                                     data-bs-target="#exampleModal2" (click)="editaccount(acc)">
