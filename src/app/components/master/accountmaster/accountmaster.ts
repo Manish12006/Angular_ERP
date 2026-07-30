@@ -19,7 +19,7 @@ export class Accountmaster implements OnInit {
   ngOnInit(): void {
     this.getaccounts();
     this.getAcctype();
-  
+
   }
 
   page = new FormGroup({
@@ -199,44 +199,40 @@ export class Accountmaster implements OnInit {
   }
 
   filterbytype() {
-  console.log("Changed",this.selectedType);
+    console.log("Changed", this.selectedType);
 
-  const type=this.selectedType;
-  const page= this.page.value.PageNum??1;
-  const size=this.page.value.PageSize??10;
-  if(type=="")
-  {
-    this.accserv.getaccounts(page, size).subscribe({
-      next: res => {
-        console.log(res);
-        this.allaccounts = res.data;
-        this.cd.detectChanges();
-      },
-      error: err => {
-        console.log(err);
-      }
-    })
-  }else{
-this.accserv.filterByType(type,page, size).subscribe({
-    next:res=>{
-      this.cd.detectChanges()
-      this.allaccounts = res.data;
-      this.alertMessage=`${res.message}`
-      this.alertType="success"
-      this.showAlert=true
-      setTimeout(() => {
-          this.showAlert = false;
-        }, 3000);
-    },
-    error:err=>{
-      console.log(err)
+    const type = this.selectedType;
+    const page = this.page.value.PageNum ?? 1;
+    const size = this.page.value.PageSize ?? 10;
+    if (type == "") {
+      this.accserv.getaccounts(page, size).subscribe({
+        next: res => {
+          console.log(res);
+          this.allaccounts = res.data;
+          this.cd.detectChanges();
+        },
+        error: err => {
+          console.log(err);
+        }
+      })
+    } else {
+      this.accserv.filterByType(type, page, size).subscribe({
+        next: res => {
+          this.cd.detectChanges()
+          this.allaccounts = res.data;
+          this.alertMessage = `${res.message}`
+          this.alertType = "success"
+          this.showAlert = true
+          setTimeout(() => {
+            this.showAlert = false;
+          }, 3000);
+        },
+        error: err => {
+          console.log(err)
+        }
+      })
     }
-  })
+
   }
-  
-}
-
-
-
 
 }
