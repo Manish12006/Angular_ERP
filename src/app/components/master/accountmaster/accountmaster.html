@@ -1,0 +1,93 @@
+
+<h3>Total Records : {{allaccounts?.length}}</h3>
+
+<div class="container-fluid mt-3">
+
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h4 class="mb-0">Account Master</h4>
+
+            <button class="btn btn-light">
+                <i class="bi bi-plus-circle"></i> Add Account
+            </button>
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover table-striped align-middle">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Account ID</th>
+                            <th>Account Code</th>
+                            <th>Account Name</th>
+                            <th>Account Type</th>
+                            <th>Status</th>
+                            <th width="150">Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @for(acc of allaccounts; track acc.accountId)
+                        {
+                            <tr>
+
+                                <td>{{acc.accountId}}</td>
+
+                                <td>{{acc.accountCode}}</td>
+
+                                <td>{{acc.accountName}}</td>
+
+                                <td>{{acc.accountType}}</td>
+
+                                <td>
+                                    @if(acc.isActive==1)
+                                    {
+                                        <span class="badge bg-success">
+                                            Active
+                                        </span>
+                                    }
+                                    @else
+                                    {
+                                        <span class="badge bg-danger">
+                                            Inactive
+                                        </span>
+                                    }
+                                </td>
+
+                                <td>
+
+                                    <button class="btn btn-warning btn-sm me-2">
+                                        Edit
+                                    </button>
+
+                                    <button class="btn btn-danger btn-sm">
+                                        Delete
+                                    </button>
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+                <form [formGroup]="page" >
+                Page :
+                <input type="text" value="1" formControlName="PageNum" >            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                Page Size : 
+                <input type="text" value="10" formControlName="PageSize" ><br><br>
+                <input type="button" value="Fetch" class="btn btn-success" (click)="getaccounts()" >
+                </form> 
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

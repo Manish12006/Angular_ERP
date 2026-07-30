@@ -1,9 +1,16 @@
 .navbar{
 
     height:70px;
-    background:#ffffff !important;
+
+    position:sticky;
+    top:0;
+    z-index:1000;
+
+    background:#fff !important;
+
+    flex-shrink:0;
+
     border-bottom:1px solid #E2E8F0;
-    padding:0 30px;
 }
 
 .navbar-brand{
