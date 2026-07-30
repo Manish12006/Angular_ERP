@@ -11,8 +11,27 @@
             </button>
         </div>
 
-        <div class="card-body">
 
+        <div class="card-body">
+            <div class="row mb-3">
+
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">
+                        Filter by Account Type
+                    </label>
+
+                    <select class="form-select" [formControl]="filterType" (change)="filterbytype()">
+
+                        <option value="">All Types</option>
+
+                        @for(type of alltypes; track $index)
+                        {
+                        <option [value]="type">{{type}}</option>
+                        }
+                    </select>
+                </div>
+
+            </div>
             <div class="table-responsive">
                 @if(showAlert)
                 {
@@ -86,43 +105,37 @@
                 </table>
                 <form [formGroup]="page" class="pagination-card">
 
-    <!-- Left Side -->
-    <div class="d-flex align-items-center gap-2">
-        <label class="fw-semibold mb-0">Page Size</label>
+                    <!-- Left Side -->
+                    <div class="d-flex align-items-center gap-2">
+                        <label class="fw-semibold mb-0">Page Size</label>
 
-        <select formControlName="PageSize"
-                (change)="getaccounts()"
-                class="form-select"
-                style="width:150px;">
-            <option [value]="5">5 Records</option>
-            <option [value]="10">10 Records</option>
-            <option [value]="20">20 Records</option>
-            <option [value]="50">50 Records</option>
-        </select>
-    </div>
+                        <select formControlName="PageSize" (change)="getaccounts()" class="form-select"
+                            style="width:150px;">
+                            <option [value]="5">5 Records</option>
+                            <option [value]="10">10 Records</option>
+                            <option [value]="20">20 Records</option>
+                            <option [value]="50">50 Records</option>
+                        </select>
+                    </div>
 
-    <!-- Right Side -->
-    <div class="d-flex align-items-center gap-2">
+                    <!-- Right Side -->
+                    <div class="d-flex align-items-center gap-2">
 
-        <button type="button"
-                class="btn btn-outline-primary"
-                (click)="prev()">
-            ← Previous
-        </button>
+                        <button type="button" class="btn btn-outline-primary" (click)="prev()">
+                            ← Previous
+                        </button>
 
-        <span class="badge bg-primary fs-6 px-3 py-2">
-            Page {{page.value.PageNum}}
-        </span>
+                        <span class="badge bg-primary fs-6 px-3 py-2">
+                            Page {{page.value.PageNum}}
+                        </span>
 
-        <button type="button"
-                class="btn btn-primary"
-                (click)="next()">
-            Next →
-        </button>
+                        <button type="button" class="btn btn-primary" (click)="next()">
+                            Next →
+                        </button>
 
-    </div>
+                    </div>
 
-</form>
+                </form>
 
             </div>
 

@@ -34,6 +34,13 @@ export class Accountservice {
                 accountName: model.accountName
             }
         );
-
     }
+
+    filterByType(type: any, page: number, pageSize: number) {
+        return this.http.get<any>(
+            `${this.geturl}/AccountType/${type}?page=${page}&pageSize=${pageSize}`
+        );
+    }
+
+
 }

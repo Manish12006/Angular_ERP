@@ -14,9 +14,11 @@ export class Accountmaster implements OnInit {
     this.getAcctype();
   }
 
+  filterType = new FormControl('');
   ngOnInit(): void {
     this.getaccounts();
     this.getAcctype();
+  
   }
 
   page = new FormGroup({
@@ -25,7 +27,7 @@ export class Accountmaster implements OnInit {
   });
 
   account = new FormGroup({
-    aid:new FormControl(''),
+    aid: new FormControl(''),
     accname: new FormControl(''),
     acctype: new FormControl('')
   })
@@ -126,74 +128,93 @@ export class Accountmaster implements OnInit {
       }
     })
   }
-  
+
 
   editaccount(data: any) {
-  this.account.patchValue({
-    aid:data.accountId,
-    accname: data.accountName,
-    acctype: data.accountType
-  });
-}
-
-putaccount() {
-
-  const model = {
-    accountId: this.account.value.aid,
-    accountName: this.account.value.accname,
-    type: this.account.value.acctype
-  };
-
-  console.log(model);
-
-  this.accserv.putaccount(model).subscribe({
-    next: res => {
-
-      this.alertType = 'success';
-      this.alertMessage = res.message;
-      this.showAlert = true;
-
-      this.getaccounts();
-
-      const closeBtn = document.getElementById('closeModalBtn2') as HTMLButtonElement;
-      closeBtn.click();
-
-      this.account.reset();
-
-      setTimeout(() => {
-        this.showAlert = false;
-      }, 3000);
-    },
-    error: err => {
-      console.log(err);
-    }
-  });
-
-}
-
-next() {
-  const pageNum = (this.page.value.PageNum ?? 1) + 1;
-
-  this.page.patchValue({
-    PageNum: pageNum
-  });
-
-  this.getaccounts();
-}
-
-prev() {
-  let pageNum = (this.page.value.PageNum ?? 1) - 1;
-
-  if (pageNum < 1) {
-    pageNum = 1;
+    this.account.patchValue({
+      aid: data.accountId,
+      accname: data.accountName,
+      acctype: data.accountType
+    });
   }
 
-  this.page.patchValue({
-    PageNum: pageNum
-  });
+  putaccount() {
 
-  this.getaccounts();
+    const model = {
+      accountId: this.account.value.aid,
+      accountName: this.account.value.accname,
+      type: this.account.value.acctype
+    };
+
+    console.log(model);
+
+    this.accserv.putaccount(model).subscribe({
+      next: res => {
+
+        this.alertType = 'success';
+        this.alertMessage = res.message;
+        this.showAlert = true;
+
+        this.getaccounts();
+
+        const closeBtn = document.getElementById('closeModalBtn2') as HTMLButtonElement;
+        closeBtn.click();
+
+        this.account.reset();
+
+        setTimeout(() => {
+          this.showAlert = false;
+        }, 3000);
+      },
+      error: err => {
+        console.log(err);
+      }
+    });
+
+  }
+
+  next() {
+    const pageNum = (this.page.value.PageNum ?? 1) + 1;
+
+    this.page.patchValue({
+      PageNum: pageNum
+    });
+
+    this.getaccounts();
+  }
+
+  prev() {
+    let pageNum = (this.page.value.PageNum ?? 1) - 1;
+
+    if (pageNum < 1) {
+      pageNum = 1;
+    }
+
+    this.page.patchValue({
+      PageNum: pageNum
+    });
+
+    this.getaccounts();
+  }
+
+  filterbytype() {
+  console.log("Changed");
+
+  const type=this.filterType.value;
+  const page= this.page.value.PageNum??1;
+  const size=this.page.value.PageSize??10;
+  this.accserv.filterByType(type,page, size).subscribe({
+    next:res=>{
+      this.alertMessage=""
+      this.alertType="success"
+      this.showAlert=true
+    },
+    error:err=>{
+      console.log(err)
+    }
+  })
 }
+
 
 
 
