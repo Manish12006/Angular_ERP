@@ -20,15 +20,16 @@
                         Filter by Account Type
                     </label>
 
-                    <select class="form-select" [formControl]="filterType" (change)="filterbytype()">
+                    <select class="form-select" [(ngModel)]="selectedType" (ngModelChange)="filterbytype()">
+    <option value="">All Types</option>
 
-                        <option value="">All Types</option>
-
-                        @for(type of alltypes; track $index)
-                        {
-                        <option [value]="type">{{type}}</option>
-                        }
-                    </select>
+    @for(type of alltypes; track $index)
+    {
+        <option [value]="type">
+            {{ type }}
+        </option>
+    }
+</select>
                 </div>
 
             </div>

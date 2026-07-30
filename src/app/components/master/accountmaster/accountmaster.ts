@@ -1,11 +1,11 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { Accountservice } from '../../../services/master/accountservice';
-import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-accountmaster',
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, FormsModule],
   templateUrl: './accountmaster.html',
   styleUrl: './accountmaster.scss',
 })
@@ -15,6 +15,7 @@ export class Accountmaster implements OnInit {
   }
 
   filterType = new FormControl('');
+  selectedType = '';
   ngOnInit(): void {
     this.getaccounts();
     this.getAcctype();
@@ -198,21 +199,41 @@ export class Accountmaster implements OnInit {
   }
 
   filterbytype() {
-  console.log("Changed");
+  console.log("Changed",this.selectedType);
 
-  const type=this.filterType.value;
+  const type=this.selectedType;
   const page= this.page.value.PageNum??1;
   const size=this.page.value.PageSize??10;
-  this.accserv.filterByType(type,page, size).subscribe({
+  if(type=="")
+  {
+    this.accserv.getaccounts(page, size).subscribe({
+      next: res => {
+        console.log(res);
+        this.allaccounts = res.data;
+        this.cd.detectChanges();
+      },
+      error: err => {
+        console.log(err);
+      }
+    })
+  }else{
+this.accserv.filterByType(type,page, size).subscribe({
     next:res=>{
-      this.alertMessage=""
+      this.cd.detectChanges()
+      this.allaccounts = res.data;
+      this.alertMessage=`${res.message}`
       this.alertType="success"
       this.showAlert=true
+      setTimeout(() => {
+          this.showAlert = false;
+        }, 3000);
     },
     error:err=>{
       console.log(err)
     }
   })
+  }
+  
 }
 
 
