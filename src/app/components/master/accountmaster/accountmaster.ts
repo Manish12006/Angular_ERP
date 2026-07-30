@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { Accountservice } from '../../../services/master/accountservice';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 
@@ -9,9 +9,13 @@ import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
   templateUrl: './accountmaster.html',
   styleUrl: './accountmaster.scss',
 })
-export class Accountmaster {
-    constructor(private accserv:Accountservice){
+export class Accountmaster implements OnInit{
+    constructor(private accserv:Accountservice,private cd:ChangeDetectorRef){
       
+    }
+
+    ngOnInit(): void {
+        this.getaccounts();
     }
 
     page=new FormGroup({
@@ -31,6 +35,7 @@ export class Accountmaster {
         next: res => {
     console.log(res);
     this.allaccounts = res.data;
+    this.cd.detectChanges();
 },
         error:err=>{
           console.log(err);
