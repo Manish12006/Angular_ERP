@@ -1,4 +1,3 @@
-
 <h3>Total Records : {{allaccounts?.length}}</h3>
 
 <div class="container-fluid mt-3">
@@ -7,15 +6,23 @@
         <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
             <h4 class="mb-0">Account Master</h4>
 
-            <button class="btn btn-light">
-                <i class="bi bi-plus-circle"></i> Add Account
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                Add Account
             </button>
         </div>
 
         <div class="card-body">
 
             <div class="table-responsive">
+                @if(showAlert)
+                {
+                <div class="alert alert-{{alertType}} alert-dismissible fade show" role="alert">
+                    {{alertMessage}}
 
+                    <button type="button" class="btn-close" (click)="showAlert=false">
+                    </button>
+                </div>
+                }
                 <table class="table table-bordered table-hover table-striped align-middle">
 
                     <thead class="table-dark">
@@ -33,56 +40,89 @@
 
                         @for(acc of allaccounts; track acc.accountId)
                         {
-                            <tr>
+                        <tr>
 
-                                <td>{{acc.accountId}}</td>
+                            <td>{{acc.accountId}}</td>
 
-                                <td>{{acc.accountCode}}</td>
+                            <td>{{acc.accountCode}}</td>
 
-                                <td>{{acc.accountName}}</td>
+                            <td>{{acc.accountName}}</td>
 
-                                <td>{{acc.accountType}}</td>
+                            <td>{{acc.accountType}}</td>
 
-                                <td>
-                                    @if(acc.isActive==1)
-                                    {
-                                        <span class="badge bg-success">
-                                            Active
-                                        </span>
-                                    }
-                                    @else
-                                    {
-                                        <span class="badge bg-danger">
-                                            Inactive
-                                        </span>
-                                    }
-                                </td>
+                            <td>
+                                @if(acc.isActive==1)
+                                {
+                                <span class="badge bg-success">
+                                    Active
+                                </span>
+                                }
+                                @else
+                                {
+                                <span class="badge bg-danger">
+                                    Inactive
+                                </span>
+                                }
+                            </td>
 
-                                <td>
+                            <td>
 
-                                    <button class="btn btn-warning btn-sm me-2">
-                                        Edit
-                                    </button>
+                                <button type="button" class="btn btn-warning btn-sm me-2" data-bs-toggle="modal"
+                                    data-bs-target="#exampleModal2" (click)="editaccount(acc)">
+                                    Edit
+                                </button>
 
-                                    <button class="btn btn-danger btn-sm">
-                                        Delete
-                                    </button>
+                                <button class="btn btn-danger btn-sm" (click)="delaccount(acc.accountId)">
+                                    Delete
+                                </button>
 
-                                </td>
+                            </td>
 
-                            </tr>
+                        </tr>
                         }
 
                     </tbody>
 
                 </table>
-                <form [formGroup]="page" >
-                Page :
-                <input type="text" value="1" formControlName="PageNum" >            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                Page Size : 
-                <input type="text" value="10" formControlName="PageSize" ><br><br>
-                <input type="button" value="Fetch" class="btn btn-success" (click)="getaccounts()" >
-                </form> 
+                <form [formGroup]="page" class="pagination-card">
+
+    <!-- Left Side -->
+    <div class="d-flex align-items-center gap-2">
+        <label class="fw-semibold mb-0">Page Size</label>
+
+        <select formControlName="PageSize"
+                (change)="getaccounts()"
+                class="form-select"
+                style="width:150px;">
+            <option [value]="5">5 Records</option>
+            <option [value]="10">10 Records</option>
+            <option [value]="20">20 Records</option>
+            <option [value]="50">50 Records</option>
+        </select>
+    </div>
+
+    <!-- Right Side -->
+    <div class="d-flex align-items-center gap-2">
+
+        <button type="button"
+                class="btn btn-outline-primary"
+                (click)="prev()">
+            ← Previous
+        </button>
+
+        <span class="badge bg-primary fs-6 px-3 py-2">
+            Page {{page.value.PageNum}}
+        </span>
+
+        <button type="button"
+                class="btn btn-primary"
+                (click)="next()">
+            Next →
+        </button>
+
+    </div>
+
+</form>
 
             </div>
 
@@ -90,4 +130,75 @@
 
     </div>
 
+</div>
+
+<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Modal title</h5>
+
+            </div>
+            <div class="modal-body">
+                <form [formGroup]="account">
+                    Account Name : <input type="text" formControlName="accname"><br><br>
+                    <select class="form-control" formControlName="acctype">
+
+                        <option value="">Select Type</option>
+
+                        @for (type of alltypes; track $index)
+                        {
+                        <option [value]="type">
+                            {{ type }}
+                        </option>
+                        }
+
+                    </select>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button id="closeModalBtn" type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    Close
+                </button>
+                <button type="button" class="btn btn-primary" (click)="SaveAccount()">Save changes</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="exampleModal2" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel2"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel2">Edit</h5>
+
+            </div>
+            <div class="modal-body">
+                <form [formGroup]="account">
+                    Account Id : <input type="text" readonly formControlName="aid"><br><br>
+                    Account Name : <input type="text" formControlName="accname"><br><br>
+                    <select class="form-control" formControlName="acctype">
+
+                        <option value="">Select Type</option>
+
+                        @for (type of alltypes; track $index)
+                        {
+                        <option [value]="type">
+                            {{ type }}
+                        </option>
+                        }
+
+                    </select>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button id="closeModalBtn2" type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    Close
+                </button>
+                <button type="button" class="btn btn-primary" (click)="putaccount()">Update</button>
+            </div>
+        </div>
+    </div>
 </div>
