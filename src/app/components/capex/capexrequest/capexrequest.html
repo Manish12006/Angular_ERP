@@ -1,0 +1,90 @@
+
+
+<label>Page Size:</label>
+
+<select [(ngModel)]="pagesize" (change)="getCapex()">
+  <option [value]="5">5</option>
+  <option [value]="10">10</option>
+  <option [value]="25">25</option>
+  <option [value]="50">50</option>
+</select>
+<div class="card">
+  <div class="card-header bg-primary text-white">
+    <h4 class="mb-0">Capex Request List</h4>
+  </div>
+
+  <div class="card-body">
+
+      <div class="table-responsive">
+
+        <table class="table table-bordered table-hover">
+
+          <thead class="bg-primary text-white">
+            <tr>
+              <th>ID</th>
+              <th>Title</th>
+              <th>Description</th>
+              <th>Amount</th>
+              <th>Dept</th>
+              <th>Budget Line ID</th>
+              <th>Requested By</th>
+              <th>Approval Status</th>
+              <th>Approved By</th>
+              <th>Approved At</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            @for (capex of allcapex; track capex.capexRequestId) {
+
+              <tr>
+                <td>{{ capex.capexRequestId }}</td>
+                <td>{{ capex.title }}</td>
+                <td>{{ capex.description }}</td>
+                <td>{{ capex.amount }}</td>
+                <td>{{ capex.department }}</td>
+                <td>{{ capex.budgetLineId }}</td>
+                <td>{{ capex.requestedBy }}</td>
+                <td>{{ capex.approvalStatus }}</td>
+                <td>{{ capex.approvedBy ?? '-' }}</td>
+                <td>{{ capex.approvedAt ? (capex.approvedAt | date:'dd/MM/yyyy HH:mm') : '-' }}</td>
+                <td>
+                  <!-- <button type="button" class="btn btn-primary btn-sm" (click)="editCapex(capex)">Edit</button> -->
+                  <!-- <button type="button" class="btn btn-primary btn-sm" (click)="deCapex(capex)">Delete</button> -->
+                </td>
+              </tr>
+
+            }
+
+            @empty {
+
+              <tr>
+                <td colspan="13" class="text-center">No Capex Request records found.</td>
+              </tr>
+
+            }
+
+          </tbody>
+        </table>
+      </div>
+
+  </div>
+</div>
+<div class="d-flex justify-content-between align-items-center mt-3">
+
+  <button class="btn btn-primary"
+          (click)="previousPage()"
+          [disabled]="page == 1">
+    Previous
+  </button>
+
+  <span>Page {{ page }}</span>
+
+  <button class="btn btn-primary"
+          (click)="nextPage()">
+    Next
+  </button>
+
+</div>
