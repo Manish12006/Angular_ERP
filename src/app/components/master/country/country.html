@@ -1,0 +1,44 @@
+<p>country works!</p>
+<div class="container">
+
+<h2>Country Master</h2>
+
+<table class="table table-bordered">
+
+<thead>
+<tr>
+<th>Id</th>
+<th>Country Name</th>
+<th>Currency Id</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody>
+
+@for(country of allCountry; track country.countryId){
+
+<tr>
+<td>{{country.countryId}}</td>
+<td>{{country.countryName}}</td>
+<td>{{country.currencyId}}</td>
+
+<td>
+<button class="btn btn-danger btn-sm"
+(click)="DeleteCountry(country.countryId)">
+Delete
+</button>
+</td>
+
+</tr>
+
+}
+
+</tbody>
+
+</table>
+
+<button class="btn btn-primary" (click)="previousPage()">Previous</button>
+<button class="btn btn-primary ms-2" (click)="nextPage()">Next</button>
+
+</div>

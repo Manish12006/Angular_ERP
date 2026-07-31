@@ -1,0 +1,162 @@
+<div class="container mt-4">
+
+  <h3>Approval Logs</h3>
+
+  <div class="card p-3 mb-4">
+
+    <h5>Add Approval Log</h5>
+
+
+    <div class="mb-3">
+      <label>Approval Name</label>
+      <input 
+        type="text"
+        class="form-control"
+        #approvalName>
+    </div>
+
+
+    <div class="mb-3">
+      <label>Description</label>
+      <textarea 
+        class="form-control"
+        #description>
+      </textarea>
+    </div>
+
+
+    <div class="mb-3">
+      <label>Status</label>
+
+      <select 
+        class="form-control"
+        #status>
+
+        <option value="Pending">Pending</option>
+        <option value="Approved">Approved</option>
+        <option value="Rejected">Rejected</option>
+
+      </select>
+
+    </div>
+
+
+    <button 
+      class="btn btn-primary"
+      (click)="SaveApprovalLog({
+        approvalName:approvalName.value,
+        description:description.value,
+        status:status.value
+      })">
+
+      Save
+
+    </button>
+
+
+  </div>
+
+
+
+
+  <!-- Approval Logs Table -->
+
+  <table class="table table-bordered">
+
+    <thead>
+
+      <tr>
+
+        <th>Id</th>
+        <th>Approval Name</th>
+        <th>Description</th>
+        <th>Status</th>
+        <th>Action</th>
+
+      </tr>
+
+    </thead>
+
+
+
+    <tbody>
+
+
+      @for(log of allApprovalLogs; track log.approvalLogId)
+      {
+
+      <tr>
+
+        <td>
+          {{log.approvalLogId}}
+        </td>
+
+
+        <td>
+          {{log.approvalName}}
+        </td>
+
+
+        <td>
+          {{log.description}}
+        </td>
+
+
+        <td>
+          {{log.status}}
+        </td>
+
+
+        <td>
+
+
+          <button 
+          class="btn btn-danger btn-sm"
+          (click)="DeleteApprovalLog(log.approvalLogId)">
+
+          Delete
+
+          </button>
+
+
+        </td>
+
+
+      </tr>
+
+      }
+
+
+    </tbody>
+
+
+  </table>
+
+
+
+  <!-- Pagination -->
+
+  <button 
+  class="btn btn-secondary"
+  (click)="previousPage()">
+
+  Previous
+
+  </button>
+
+
+  <span class="mx-3">
+    Page {{page}}
+  </span>
+
+
+  <button 
+  class="btn btn-secondary"
+  (click)="nextPage()">
+
+  Next
+
+  </button>
+
+
+</div>

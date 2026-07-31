@@ -12,7 +12,7 @@ import { RoleService } from '../../services/role';
 })
 export class Sidebar {
 
-  role = '';
+  role = 'Administrator'; 
 
   constructor(private roleService: RoleService) {
     this.role = this.roleService.getRole();

@@ -1,0 +1,46 @@
+<p>currency works!</p>
+<div class="container">
+
+<h2>Currency Master</h2>
+
+<table class="table table-bordered">
+
+<thead>
+<tr>
+<th>Id</th>
+<th>Currency Name</th>
+<th>Code</th>
+<th>Symbol</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody>
+
+@for(currency of allCurrency; track currency.currencyId){
+
+<tr>
+<td>{{currency.currencyId}}</td>
+<td>{{currency.currencyName}}</td>
+<td>{{currency.code}}</td>
+<td>{{currency.symbol}}</td>
+
+<td>
+<button class="btn btn-danger btn-sm"
+(click)="DeleteCurrency(currency.currencyId)">
+Delete
+</button>
+</td>
+
+</tr>
+
+}
+
+</tbody>
+
+</table>
+
+<button class="btn btn-primary" (click)="previousPage()">Previous</button>
+<button class="btn btn-primary ms-2" (click)="nextPage()">Next</button>
+
+</div>

@@ -1,0 +1,44 @@
+<p>city works!</p>
+<div class="container">
+
+<h2>City Master</h2>
+
+<table class="table table-bordered">
+
+<thead>
+<tr>
+<th>Id</th>
+<th>City Name</th>
+<th>State Id</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody>
+
+@for(city of allCity; track city.cityId){
+
+<tr>
+<td>{{city.cityId}}</td>
+<td>{{city.cityName}}</td>
+<td>{{city.stateId}}</td>
+
+<td>
+<button class="btn btn-danger btn-sm"
+(click)="DeleteCity(city.cityId)">
+Delete
+</button>
+</td>
+
+</tr>
+
+}
+
+</tbody>
+
+</table>
+
+<button class="btn btn-primary" (click)="previousPage()">Previous</button>
+<button class="btn btn-primary ms-2" (click)="nextPage()">Next</button>
+
+</div>

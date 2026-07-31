@@ -1,0 +1,233 @@
+<div class="container mt-4">
+
+    <div class="card mb-3">
+
+        <div class="card-header bg-primary text-white">
+            <h5>
+                {{auditLogForm.value.auditLogId==0?'Add Audit Log':'Update Audit Log'}}
+            </h5>
+        </div>
+
+
+        <div class="card-body">
+
+
+            <form [formGroup]="auditLogForm">
+
+
+                <div class="mb-2">
+
+                    <label>User Id</label>
+
+                    <input type="number" class="form-control" formControlName="userId">
+
+                </div>
+
+
+                <div class="mb-2">
+
+                    <label>Action</label>
+
+                    <input type="text" class="form-control" formControlName="action">
+
+                </div>
+
+
+                <div class="mb-2">
+
+                    <label>Entity Name</label>
+
+                    <input type="text" class="form-control" formControlName="entityName">
+
+                </div>
+
+
+                <div class="mb-2">
+
+                    <label>Old Data</label>
+
+                    <textarea class="form-control" formControlName="oldData">
+</textarea>
+
+                </div>
+
+
+                <div class="mb-2">
+
+                    <label>New Data</label>
+
+                    <textarea class="form-control" formControlName="newData">
+</textarea>
+
+                </div>
+
+
+                <div class="mb-2">
+
+                    <label>Audit By User</label>
+
+                    <input type="text" class="form-control" formControlName="auditByUser">
+
+                </div>
+
+
+                <div class="mb-2">
+
+                    <label>Audit At</label>
+
+                    <input type="datetime-local" class="form-control" formControlName="auditAt">
+
+                </div>
+
+
+
+                @if(auditLogForm.value.auditLogId==0)
+                {
+
+                <button type="button" class="btn btn-primary me-2" (click)="SaveAuditLog()">
+
+                    Save
+
+                </button>
+
+                }
+                @else
+                {
+
+                <button type="button" class="btn btn-warning me-2" (click)="UpdateAuditLog()">
+
+                    Update
+
+                </button>
+
+                }
+
+
+                <button type="button" class="btn btn-secondary" (click)="ResetForm()">
+
+                    Clear
+
+                </button>
+
+
+            </form>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- TABLE -->
+
+
+    <div class="card">
+
+
+        <div class="card-header bg-primary text-white">
+
+            <h5>
+                Audit Log List
+            </h5>
+
+        </div>
+
+
+        <div class="card-body">
+
+
+            <table class="table table-bordered table-hover">
+
+
+                <thead class="table-primary">
+
+                    <tr>
+
+                        <th>ID</th>
+                        <th>User Id</th>
+                        <th>Action</th>
+                        <th>Entity Name</th>
+                        <th>Audit By</th>
+                        <th>Audit At</th>
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                    @for(log of allAuditLogs; track log.AuditLogId)
+                    {
+
+                    <tr>
+
+                        <td>{{log.auditLogId}}</td>
+
+                        <td>{{log.userId}}</td>
+
+                        <td>{{log.action}}</td>
+
+                        <td>{{log.entityName}}</td>
+
+                        <td>{{log.auditByUser}}</td>
+
+                        <td>{{log.auditAt | date:'dd/MM/yyyy HH:mm'}}</td>
+
+
+                        <td>
+
+                            <button class="btn btn-primary btn-sm me-1" (click)="EditAuditLog(log)">
+
+                                Edit
+
+                            </button>
+
+
+                            <button class="btn btn-danger btn-sm" (click)="DeleteAuditLog(log.auditLogId)">
+
+                                Delete
+
+                            </button>
+
+
+                        </td>
+
+
+                    </tr>
+
+                    }
+
+
+                    @empty
+                    {
+
+                    <tr>
+
+                        <td colspan="7" class="text-center">
+
+                            No Audit Logs Found
+
+                        </td>
+
+                    </tr>
+
+                    }
+
+
+                </tbody>
+
+
+            </table>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
