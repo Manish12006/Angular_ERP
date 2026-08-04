@@ -1,33 +1,41 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
-import { purchaseOrderCreateDTO, purchaseOrderItem, purchaseOrderResponse, purchaseOrderUpdateDTO } from './purchaseorderinterface';
 import { Observable } from 'rxjs';
 import { Purchaseorder } from './purchaseorder';
+import { purchaseorderResponse } from './purchaseorderinterface';
 
 @Service()
 export class Purchaseorderservice {
-  http=inject(HttpClient)
+  private readonly http=inject(HttpClient)
 
-    createUrl="https://localhost:7271/api/v1/PurchaseOrder";
-    updateUrl="https://localhost:7271/api/v1/PurchaseOrder"
-    deleteUrl="https://localhost:7271/api/v1/PurchaseOrder"
-    read="https://localhost:7271/api/v1/PurchaseOrder"
-
-
-    create(reqdata:purchaseOrderCreateDTO):Observable<purchaseOrderResponse>{
-        return this.http.post<purchaseOrderResponse>(this.createUrl,reqdata)
+    url="https://localhost:7271/api/v1/PurchaseOrder";
+   
+    Create(data:Purchaseorder):Observable<purchaseorderResponse>
+    {
+        return this.http.post<purchaseorderResponse>(this.url,data)
     }
 
-    update(req:purchaseOrderUpdateDTO,updateId:number):Observable<purchaseOrderResponse>{
-        return this.http.put<purchaseOrderResponse>(`${this.updateUrl}/${updateId}`,req)
+    Update(data:Purchaseorder):Observable<purchaseorderResponse>
+    {
+        return this.http.put<purchaseorderResponse>(this.url,data)
     }
 
-    delete(delId:number):Observable<purchaseOrderResponse>{
-        return this.http.delete<purchaseOrderResponse>(`${this.deleteUrl}/${delId}`)
+    Delete(id:number):Observable<purchaseorderResponse>
+    {
+        return this.http.delete<purchaseorderResponse>(this.url+"/"+id)
+    }
+    
+    readById(id:number):Observable<purchaseorderResponse>
+    {
+        return this.http.get<purchaseorderResponse>(this.url+"/"+id)
     }
 
-    readById(readId:number):Observable<purchaseOrderResponse>{
-        return this.http.get<purchaseOrderResponse>(`${this.read}/${readId}`)
+    readAll(): Observable<purchaseorderResponse> {
+        return this.http.get<purchaseorderResponse>(this.url);
     }
+            
 }
+
+
+
 
