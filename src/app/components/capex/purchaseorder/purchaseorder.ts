@@ -20,8 +20,19 @@ export class Purchaseorder  implements OnInit {
 
   //flags
 
+
+  //form
+  purchaseForm = new FormGroup({
+  poCode: new FormControl('', Validators.required),
+  purchaseRequisitionId: new FormControl(0, Validators.required),
+  quotationId: new FormControl(0, Validators.required),
+  vendorId: new FormControl(0, Validators.required),
+  status: new FormControl('', Validators.required)
+});
+
   //service
   purchaseorderservice=inject(Purchaseorderservice);
+  
 
   //data
   purchaseData=signal<purchaseorderDTO[]>([]);

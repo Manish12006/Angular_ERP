@@ -1,6 +1,6 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { POIService } from './poiservice';
-import { POItemCreatedRequestDTO } from './ipurchase-order-item';
+import { POItem, POItemCreatedRequestDTO } from './ipurchase-order-item';
 import { ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 
@@ -11,6 +11,9 @@ import { CommonModule } from '@angular/common';
   styleUrl: './purchase-order-item.scss',
 })
 export class PurchaseOrderItem implements OnInit {
+ViewItems(arg0: any) {
+throw new Error('Method not implemented.');
+}
   //flag
 
   //service
@@ -18,7 +21,8 @@ export class PurchaseOrderItem implements OnInit {
 
   //data
 
-  poiData=signal<POItemCreatedRequestDTO[]>([]);
+  // poiData=signal<POItemCreatedRequestDTO[]>([]);
+poiData = signal<POItem[]>([]);
 
   ngOnInit(): void {
     this.readAll();

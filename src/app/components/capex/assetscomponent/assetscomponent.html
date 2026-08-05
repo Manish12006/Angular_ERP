@@ -1,3 +1,176 @@
-<p>assetscomponent works!</p>
+<!-- {{ assetsData() | json }} -->
 
-{{ assetsData() | json }}
+
+<app-page-header [title]="'Assets'">
+
+    <button type="button" class="btn btn-primary" (click)="openCreateForm()">
+        Add Assets
+    </button>
+
+</app-page-header>
+
+
+
+
+
+<div class="table-responsive">
+
+    <table class="table table-bordered table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>#</th>
+
+                <th> assetCode</th>
+                <th>assetName</th>
+                <th>capexRequestId</th>
+                <th>purchaseOrderId</th>
+                <th>grnId Mode</th>
+                <th>vendorId</th>
+                <th>departmentId</th>
+                <th>purchaseDate</th>
+                <th>purchaseCost</th>
+                <th>status</th>
+
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @for (item of assetsData(); track item.assetId; let i = $index) {
+            <tr>
+                <td>{{ i + 1 }}</td>
+
+                <td> {{ item.assetCode }} </td>
+                <td> {{ item.assetName }} </td>
+                <td> {{ item.capexRequestId }} </td>
+                <td> {{ item.purchaseOrderId }} </td>
+                <td> {{ item.grnId }} </td>
+                <td> {{ item.vendorId }} </td>
+                <td> {{ item.departmentId }} </td>
+                <td> {{ item.purchaseDate }} </td>
+                <td> {{ item.purchaseCost }} </td>
+                <td> {{ item.status }} </td>
+
+                <td class="text-center">
+                    <!-- @if ( item?.status === 'Draft' || item?.status === 'Reviewed') { -->
+
+                    <div class="btn-group btn-group-sm">
+                        <button type="button" class="btn btn-outline-primary" title="Edit" (click)="openEditForm(item)">
+                            <i class="bi bi-pencil-square"></i>
+                        </button>
+
+                        <button type="button" class="btn btn-outline-danger" title="Delete"
+                            (click)="openDeleteForm(item)">
+                            <i class="bi bi-trash3"></i>
+                        </button>
+                    </div>
+
+                    <!-- <span class="text-muted" title="Quotation is locked">
+                        <i class="bi bi-lock-fill"></i>
+                    </span> -->
+
+                </td>
+
+
+            </tr>
+            }
+
+            @if (assetsData().length === 0) {
+            <tr>
+                <td colspan="10" class="text-center text-muted py-3"> No asets items found. </td>
+            </tr>
+            }
+        </tbody>
+    </table>
+
+</div>
+
+
+
+<div class="modal fade" #AssetsModal tabindex="-1" id="AssetsModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    @if (isEditMode()) { Edit asset Item}
+                    @else { Add asset Item }
+                </h5>
+
+                <button type="button" class="btn-close" data-bs-dismiss="modal"> </button>
+            </div>
+
+            <form [formGroup]="assetForm">
+                <div class="modal-body">
+
+                    <div class="mb-3">
+                        <label class="form-label"> assetCode </label>
+                        <!-- <app-debounce-dropdown [items]="rfqItemDropdownList()" [selectedText]="selectedRfqItemName()"
+                            (searchChanged)="onRfqItemSearch($event)" (itemSelected)="onRfqItemSelected($event)">
+                        </app-debounce-dropdown> -->
+
+                        <input type="text" class="form-control" [formControl]="assetForm.controls.assetCode">
+
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label"> assetName </label>
+                        <input type="text" class="form-control" [formControl]="assetForm.controls.assetName">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label"> capexRequestId </label>
+                        <input type="text" class="form-control" [formControl]="assetForm.controls.capexRequestId">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label"> purchaseOrderId</label>
+                        <input type="text" class="form-control" [formControl]="assetForm.controls.purchaseOrderId">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">grnId </label>
+                        <input type="text" class="form-control" [formControl]="assetForm.controls.grnId">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label"> vendorId </label>
+                        <input type="text" class="form-control" [formControl]="assetForm.controls.vendorId">
+                    </div>
+
+                     <div class="mb-3">
+                        <label class="form-label"> departmentId </label>
+                        <input type="text" class="form-control" [formControl]="assetForm.controls.departmentId">
+                    </div>
+
+                     <div class="mb-3">
+                        <label class="form-label"> purchaseDate </label>
+                        <input type="date" class="form-control" [formControl]="assetForm.controls.purchaseDate">
+                    </div>
+
+                     <div class="mb-3">
+                        <label class="form-label"> purchaseCost </label>
+                        <input type="text" class="form-control" [formControl]="assetForm.controls.purchaseCost">
+                    </div>
+
+                     <div class="mb-3">
+                        <label class="form-label"> status </label>
+                        <input type="text" class="form-control" [formControl]="assetForm.controls.status">
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"> Cancel </button>
+
+                    <button type="submit" class="btn btn-primary" [disabled]="isSubmitting()" (click)="onSubmit()">
+                        @if (isEditMode()) { Update }
+                        @else { Save }
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<app-confirm-modal></app-confirm-modal>

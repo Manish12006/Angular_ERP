@@ -19,6 +19,7 @@ export interface POItemUpdateRequestDTO extends POItemCreatedRequestDTO {
 }
 
 export interface POItem {
+POId: any
   POItemId : number,
   poId: number,
   prItemId: number,

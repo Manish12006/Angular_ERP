@@ -6,7 +6,7 @@ export interface AssetsCreatedRequestDTO{
   grnId: number,
   vendorId: number,
   departmentId: number,
-  purchaseDate: Date,
+  purchaseDate: string,
   purchaseCost: number,
   status: string
 }
@@ -24,7 +24,7 @@ export interface AssetsItem{
   grnId: number,
   vendorId: number,
   departmentId: number,
-  purchaseDate: Date,
+  purchaseDate: string | null,
   purchaseCost: number,
   status: string
 }

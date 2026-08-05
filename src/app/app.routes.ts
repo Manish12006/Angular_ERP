@@ -38,8 +38,8 @@ export const routes: Routes = [
       {
         path:'poi',
         component:PurchaseOrderItem
-      }
-
+      },
+      
     ]
   }
 ];
